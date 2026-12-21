@@ -1,0 +1,20 @@
+{
+  "bm25": {
+    "hit@1": 0.344,
+    "hit@3": 0.719,
+    "hit@5": 0.938,
+    "mrr": 0.557,
+    "n": 32,
+    "missed_top3": [
+      "What drugs are excluded from Medicare Part D coverage by law?",
+      "Who must develop and review a Part D plan's formulary?",
+      "In 2015, what share of the cost did people pay for brand-name drugs in the coverage gap?",
+      "Which part of Medicare covers flu and pneumococcal vaccines?",
+      "Who covers immunosuppressive drugs after a Medicare-covered transplant?",
+      "What monthly premium does a person auto-enrolled with Extra Help pay in their assigned plan?",
+      "What is the phone number for Medicare's Limited Income NET Program?",
+      "How can someone decline the drug plan Medicare automatically enrolls them in?",
+      "What is a drug plan formulary?"
+    ]
+  }
+}

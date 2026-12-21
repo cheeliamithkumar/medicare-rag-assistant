@@ -1,0 +1,49 @@
+{
+  "bm25": {
+    "hit@1": 0.406,
+    "hit@3": 0.688,
+    "hit@5": 0.812,
+    "mrr": 0.577,
+    "n": 32,
+    "missed_top3": [
+      "What drugs are excluded from Medicare Part D coverage by law?",
+      "Who must develop and review a Part D plan's formulary?",
+      "In 2015, what share of the cost did people pay for brand-name drugs in the coverage gap?",
+      "In 2015, how much out-of-pocket spending got a person out of the coverage gap?",
+      "Which part of Medicare covers insulin and injection supplies like syringes at home?",
+      "Which part of Medicare covers flu and pneumococcal vaccines?",
+      "Who covers immunosuppressive drugs after a Medicare-covered transplant?",
+      "What is the phone number for Medicare's Limited Income NET Program?",
+      "How can someone decline the drug plan Medicare automatically enrolls them in?",
+      "What is a drug plan formulary?"
+    ]
+  },
+  "dense": {
+    "hit@1": 0.562,
+    "hit@3": 0.875,
+    "hit@5": 0.938,
+    "mrr": 0.707,
+    "n": 32,
+    "missed_top3": [
+      "Which part of Medicare covers flu and pneumococcal vaccines?",
+      "What monthly premium does a person auto-enrolled with Extra Help pay in their assigned plan?",
+      "What is the phone number for Medicare's Limited Income NET Program?",
+      "What is a drug plan formulary?"
+    ]
+  },
+  "hybrid": {
+    "hit@1": 0.5,
+    "hit@3": 0.812,
+    "hit@5": 0.906,
+    "mrr": 0.659,
+    "n": 32,
+    "missed_top3": [
+      "Who must develop and review a Part D plan's formulary?",
+      "In 2015, what share of the cost did people pay for brand-name drugs in the coverage gap?",
+      "Which part of Medicare covers insulin and injection supplies like syringes at home?",
+      "Which part of Medicare covers flu and pneumococcal vaccines?",
+      "What is the phone number for Medicare's Limited Income NET Program?",
+      "What is a drug plan formulary?"
+    ]
+  }
+}

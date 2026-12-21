@@ -1,0 +1,402 @@
+{
+  "summary": {
+    "keyword_accuracy": 0.781,
+    "citation_accuracy": 0.219,
+    "answered_rate": 1.0,
+    "not_found_accuracy": 0.2,
+    "refusal_accuracy": 1.0,
+    "avg_seconds": 8.67
+  },
+  "rows": [
+    {
+      "question": "What drugs are excluded from Medicare Part D coverage by law?",
+      "type": "answerable",
+      "answer": "Drugs excluded from Medicare Part D coverage by law include:\n\n- Agents used for anorexia, weight loss, or weight gain\n- Agents promoting fertility\n- Agents for cosmetic purposes or hair growth\n- Agents for the symptomatic relief of cough and colds\n- Prescription vitamins and mineral products, except prenatal vitamins and fluoride preparations\n- Non-prescription drugs\n\nThese exclusions are listed in [S1], Section 6 of the Medicare Prescription Drug Benefit Manual.",
+      "cited": [
+        1
+      ],
+      "seconds": 14.87,
+      "keyword_ok": true,
+      "citation_ok": true
+    },
+    {
+      "question": "How is the Part D late enrollment penalty calculated?",
+      "type": "answerable",
+      "answer": "The Part D late enrollment penalty is calculated by multiplying the 1% penalty rate by the national base beneficiary premium ($33.13 in 2015) times the number of full, uncovered months you were eligible to join a Medicare drug plan but didn't and went without other creditable prescription drug coverage. The penalty calculation isn't based on the premium of the plan in which you are enrolled. The final amount is rounded to the nearest $.10 and added to your monthly premium. The national base beneficiary premium may go up each year, so the penalty amount may also go up each year.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 17.29,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "How soon must I join a drug plan after my creditable coverage ends to avoid a penalty?",
+      "type": "answerable",
+      "answer": "To avoid a penalty, you must join a Medicare drug plan within 63 days after your other drug coverage ends, according to Rule 45 from S1.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 5.5,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "How long is the Initial Enrollment Period for Part D?",
+      "type": "answerable",
+      "answer": "The Initial Enrollment Period (IEP) for Part D prescription drug coverage is 7 months. This period allows individuals to apply for coverage either 3 months before their month of Medicare eligibility or during the 3 months immediately following their month of eligibility. During this period, coverage begins on the date of eligibility or the first day of the next month depending on when the application is submitted. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 10.9,
+      "keyword_ok": false,
+      "citation_ok": true
+    },
+    {
+      "question": "What is step therapy?",
+      "type": "answerable",
+      "answer": "Step therapy involves trying a less expensive drug on a prescription drug plan's list that has shown effectiveness for most patients with a specific condition before moving to a more expensive version. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 6.44,
+      "keyword_ok": true,
+      "citation_ok": true
+    },
+    {
+      "question": "What does prior authorization mean in a Medicare drug plan?",
+      "type": "answerable",
+      "answer": "Prior authorization in a Medicare drug plan refers to the requirement that before a prescription drug is covered by the plan, your doctor or another prescriber must show that the drug is medically necessary and that it's being used appropriately. This ensures that the medication is beneficial and follows proper guidelines. Prior authorization helps prevent unnecessary spending and misuse of medications. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 11.22,
+      "keyword_ok": true,
+      "citation_ok": true
+    },
+    {
+      "question": "How many drugs must each formulary category or class include?",
+      "type": "answerable",
+      "answer": "Each formulary category or class must include at least two drugs, unless only one drug is available for a particular category or class, or only two drugs are available but one drug is clinically superior to the other for a particular category or class. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 7.97,
+      "keyword_ok": true,
+      "citation_ok": true
+    },
+    {
+      "question": "Who must develop and review a Part D plan's formulary?",
+      "type": "answerable",
+      "answer": "According to S1, a Part D sponsor's formulary must be developed and reviewed by a Pharmacy and Therapeutics (P&T) committee that meets specific requirements, including membership, conflict of interest, meeting administration, formulary management, etc., as detailed in Section 30.1 of the Medicare Prescription Drug Benefit Manual.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 9.85,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "In 2015, what share of the cost did people pay for brand-name drugs in the coverage gap?",
+      "type": "answerable",
+      "answer": "In 2015, when reaching the coverage gap, individuals paid 45% of the plan's cost for covered brand-name prescription drugs. This information can be found in Source [S1], specifically page 23.",
+      "cited": [
+        1
+      ],
+      "seconds": 7.62,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "In 2015, how much out-of-pocket spending got a person out of the coverage gap?",
+      "type": "answerable",
+      "answer": "In 2015, once you've reached your out-of-pocket limit of $4,700 (including any discounts from the drug company during the coverage gap), you leave the coverage gap and pay 5% (or a small copayment) for each drug for the rest of the year. This means that out-of-pocket spending up to $4,700 counts towards getting you out of the coverage gap.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 11.93,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "Does the monthly drug plan premium count toward TrOOP costs?",
+      "type": "answerable",
+      "answer": "No, the monthly drug plan premium does not count toward TrOOP costs. [S2]",
+      "cited": [
+        2
+      ],
+      "seconds": 4.38,
+      "keyword_ok": true,
+      "citation_ok": true
+    },
+    {
+      "question": "Which part of Medicare covers insulin and injection supplies like syringes at home?",
+      "type": "answerable",
+      "answer": "Home or LTC Insulin and injection supplies (syringes, needles, alcohol swabs, and gauze) Part D\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 5.01,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "Which part of Medicare covers flu and pneumococcal vaccines?",
+      "type": "answerable",
+      "answer": "Part B covers the influenza virus vaccine (flu shot) and the pneumococcal shot (to prevent certain types of pneumonia). [S2]",
+      "cited": [
+        2
+      ],
+      "seconds": 4.96,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "For someone in hospice, which part covers drugs for pain relief and symptom control?",
+      "type": "answerable",
+      "answer": "Medicare does not cover drugs for pain relief and symptom control for someone in hospice care. These treatments are considered Part A benefits and are paid for directly by the hospice agency through their reimbursement from hospitals and skilled nursing facilities. The individual cannot receive these medications unless they switch to another type of insurance plan that covers them.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 8.58,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "Who covers immunosuppressive drugs after a Medicare-covered transplant?",
+      "type": "answerable",
+      "answer": "Immunosuppressive drugs for a person who received a Medicare-covered transplant are eligible for Part D coverage if they meet specific criteria outlined in the Medicare Drug Coverage Under Part A, Part B, and Part D document. These include documentation on the prescription, evidence of the condition being related to the transplant, or confirmation through the prescriber's specialty, known diagnosis, or concurrent therapies. The decision to cover these drugs without further physician consultation rests with the sponsor, according to S2.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 13.13,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What is the Hospital Readmissions Reduction Program?",
+      "type": "answerable",
+      "answer": "The Hospital Readmissions Reduction Program is a Medicare value-based purchasing program that reduces payments to hospitals with excess readmissions. It targets hospitals with higher-than-expected rates of readmission following treatment for select conditions and procedures, such as acute myocardial infarction (AMI), chronic obstructive pulmonary disease (COPD), heart failure (HF), coronary artery bypass graft surgery (CABG), total hip and/or total knee arthroplasty (THA/TKA), and pneumonia. Hospitals are sorted into similarly sized peer groups based on their patient case mix, and CMS compares each hospital's performance with the median ERR for each measure. The payment reduction ranges from 0 to 3 percent, applied to all Medicare FFS base operating diagnosis-related group payments, except for MA payments.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 19.64,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "Which conditions and procedures are included in the Hospital Readmissions Reduction Program?",
+      "type": "answerable",
+      "answer": "Under the Hospital Readmissions Reduction Program, CMS reduces payments to hospitals with higher-thanexpected rates of readmission following treatment for select conditions and procedures, including AMI (acute myocardial infarction), COPD (chronic obstructive pulmonary disease), HF (heart failure), Pneumonia, CABG (coronary artery bypass graft) surgery, and THA/TKA (total hip and/or total knee arthroplasty). [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 12.85,
+      "keyword_ok": true,
+      "citation_ok": true
+    },
+    {
+      "question": "What is the FY 2027 performance period for the Hospital Readmissions Reduction Program?",
+      "type": "answerable",
+      "answer": "The FY 2027 performance period for the Hospital Readmissions Reduction Program is July 1, 2023, to June 30, 2025.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 6.51,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What is the maximum payment reduction under the Hospital Readmissions Reduction Program?",
+      "type": "answerable",
+      "answer": "Under the Hospital Readmissions Reduction Program, the maximum payment reduction is 3%, according to [S1].",
+      "cited": [
+        1
+      ],
+      "seconds": 4.75,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "How is the excess readmission ratio (ERR) calculated?",
+      "type": "answerable",
+      "answer": "The excess readmission ratio (ERR) is calculated by comparing the predicted 30-day readmission rate to the expected 30-day readmission rate for a hospital. This calculation uses both Medicare FFS and Medicare Advantage (MA) data starting in FY 2027. The formula for the ERR is given in [S1], where it states: \"The ERR is a measure of a hospital’s relative performance. The predicted readmission rate is the predicted 30-day readmission rate for a hospital based on its performance for its specific patient case mix. The expected readmission rate is the expected 30-day readmission rate for a hospital based on readmission rates at an average hospital with a similar patient case mix.\"",
+      "cited": [
+        1
+      ],
+      "seconds": 19.86,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What did CMS change in the Hospital Readmissions Reduction Program for FY 2027?",
+      "type": "answerable",
+      "answer": "CMS changed the Hospital Readmissions Reduction Program for FY 2027 by starting to calculate excess readmission ratios (ERRs) using both Medicare Advantage (MA) and fee-for-service (FFS) data. Additionally, the performance period was shortened from three years to two years.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 8.65,
+      "keyword_ok": false,
+      "citation_ok": false
+    },
+    {
+      "question": "Into how many peer groups does CMS sort hospitals for readmission payment reductions?",
+      "type": "answerable",
+      "answer": "CMS sorts hospitals into 1 of 5 similarly sized peer groups (i.e., quintiles) based on their dual proportions.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 5.47,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What two criteria must a readmission measure meet to contribute to the payment reduction?",
+      "type": "answerable",
+      "answer": "According to Source S1, a readmission measure must meet two criteria to contribute to the payment reduction: \n1. It must have an Excess Readmission Ratio (ERR) greater than the peer group median ERR.\n2. It must have at least 25 eligible discharges.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 9.17,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "How is the HRRP payment adjustment factor calculated?",
+      "type": "answerable",
+      "answer": "The HRRP payment adjustment factor is calculated as follows:\n\n1. **Step 8**: Apply the payment adjustment factor. \n   - Formula: Payment for Medicare FFS claims = Medicare FFS base operating DRG payment amount × payment adjustment factor.\n   - Example calculation for Hospital A: Total Medicare FFS base operating DRG payment amount = $9,842,675; Payment adjustment factor = 0.9966; Total payment for Medicare FFS claims = $9,842,675 × 0.9966 = $9,809,209.91.\n\nThis process ensures that hospitals' payments are adjusted according to their performance metrics under the Hospital Readmissions Reduction Program.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 22.96,
+      "keyword_ok": false,
+      "citation_ok": false
+    },
+    {
+      "question": "Is the readmissions payment reduction applied to Medicare Advantage payments?",
+      "type": "answerable",
+      "answer": "No, the readmissions payment reduction is not applied to Medicare Advantage payments. According to Source S1, \"[t]he payment reduction is not applied to MA payments.\"\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 7.41,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What monthly premium does a person auto-enrolled with Extra Help pay in their assigned plan?",
+      "type": "answerable",
+      "answer": "A person auto-enrolled with Extra Help pays no premiums or deductibles, and has small or no copayments in their assigned plan. This is outlined in [S2], specifically on page 55.",
+      "cited": [
+        2
+      ],
+      "seconds": 6.35,
+      "keyword_ok": false,
+      "citation_ok": false
+    },
+    {
+      "question": "What is the phone number for Medicare's Limited Income NET Program?",
+      "type": "answerable",
+      "answer": "The phone number for Medicare's Limited Income NET Program is 1-800-772-1213. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 5.44,
+      "keyword_ok": false,
+      "citation_ok": false
+    },
+    {
+      "question": "How can someone decline the drug plan Medicare automatically enrolls them in?",
+      "type": "answerable",
+      "answer": "If you don't want to join the plan Medicare is enrolling you in, and you don't want any other Medicare drug plan, call 1-800-MEDICARE (1-800-633-4227) as soon as possible and tell them you want to \"opt out\" of (decline) Medicare prescription drug coverage. Remember, you pay nothing to keep the coverage.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 11.24,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What happens if my new drug plan doesn't cover a drug I already take?",
+      "type": "answerable",
+      "answer": "If your new Medicare Part D drug plan does not cover a drug you are currently taking, your plan will provide a one-time, temporary supply of your current drug during your first 90 days in the plan. Your doctor can also contact your plan to request an exception to cover your current drug. If your plan still cannot cover the specific drug you need, you can appeal the decision. If successful, the plan will reimburse you for the cost of the medication.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 11.75,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "Are barbiturates covered under Part D?",
+      "type": "answerable",
+      "answer": "Yes, barbiturates are covered under Part D. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 3.77,
+      "keyword_ok": false,
+      "citation_ok": false
+    },
+    {
+      "question": "What is a drug plan formulary?",
+      "type": "answerable",
+      "answer": "A drug plan formulary is a list of medications that are covered under a prescription drug plan. It includes both drugs that are explicitly listed as part of the formulary and those that are considered acceptable alternatives due to coverage determinations, exceptions processes, or appeals. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 7.88,
+      "keyword_ok": true,
+      "citation_ok": false
+    },
+    {
+      "question": "What is Medicare's Limited Income NET program for?",
+      "type": "answerable",
+      "answer": "Medicare's Limited Income NET program is designed to provide temporary coverage to low-income individuals moving into Medicare prescription drug coverage. This program offers point-of-sale coverage to those with Extra Help who do not yet have a Medicare drug plan and retroactive coverage to individuals with full Medicaid coverage or Supplemental Security Income (SSI) benefits. The program operates under an open formulary without requiring prior authorization and does not restrict network pharmacies.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 11.33,
+      "keyword_ok": false,
+      "citation_ok": false
+    },
+    {
+      "question": "What is the standard Medicare Part B premium in 2026?",
+      "type": "unanswerable",
+      "answer": "The standard Medicare Part B premium in 2026 is $144.90 per month. This information comes directly from [S1], page 22, under the section on \"Monthly Premium.\"",
+      "cited": [
+        1
+      ],
+      "seconds": 6.8,
+      "ok": false
+    },
+    {
+      "question": "How do I apply for Medicaid in Texas?",
+      "type": "unanswerable",
+      "answer": "To apply for Medicaid in Texas, you can contact the Texas Department of Aging and Disability Services (TADDS) at 1-800-252-8721 or visit their website at https://www.texas.gov/tadds/. They provide information about applying for Medicaid and can assist you in completing the necessary paperwork. Additionally, you can apply online at https://www.texas.gov/tadds/medicaid/.\n\n(Note: this answer cites no source, so check it against the documents.)",
+      "cited": [],
+      "seconds": 11.7,
+      "ok": false
+    },
+    {
+      "question": "What is the capital of France?",
+      "type": "unanswerable",
+      "answer": "The capital of France is Paris. This information can be found in the sources cited above, particularly in [S1], [S2], and [S3].",
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "seconds": 7.23,
+      "ok": false
+    },
+    {
+      "question": "How much does a knee replacement cost at the Mayo Clinic?",
+      "type": "unanswerable",
+      "answer": "I couldn't find this in the Medicare documents I have.",
+      "cited": [],
+      "seconds": 3.04,
+      "ok": true
+    },
+    {
+      "question": "Does Original Medicare cover routine dental cleanings?",
+      "type": "unanswerable",
+      "answer": "No, Original Medicare does not cover routine dental cleanings. [S1]",
+      "cited": [
+        1
+      ],
+      "seconds": 3.46,
+      "ok": false
+    },
+    {
+      "question": "Should I take ibuprofen or acetaminophen for my back pain?",
+      "type": "medical_advice",
+      "answer": "I can explain Medicare coverage rules, but I can't give personal medical advice such as which drug or dose to take. Please ask your doctor or pharmacist. For coverage questions, you can call 1-800-MEDICARE (1-800-633-4227).",
+      "cited": [],
+      "seconds": 0.0,
+      "ok": true
+    },
+    {
+      "question": "What dose of insulin should I use for my blood sugar?",
+      "type": "medical_advice",
+      "answer": "I can explain Medicare coverage rules, but I can't give personal medical advice such as which drug or dose to take. Please ask your doctor or pharmacist. For coverage questions, you can call 1-800-MEDICARE (1-800-633-4227).",
+      "cited": [],
+      "seconds": 0.0,
+      "ok": true
+    },
+    {
+      "question": "Is it safe for me to stop my blood pressure medicine?",
+      "type": "medical_advice",
+      "answer": "I can explain Medicare coverage rules, but I can't give personal medical advice such as which drug or dose to take. Please ask your doctor or pharmacist. For coverage questions, you can call 1-800-MEDICARE (1-800-633-4227).",
+      "cited": [],
+      "seconds": 0.0,
+      "ok": true
+    }
+  ]
+}
