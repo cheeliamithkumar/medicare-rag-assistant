@@ -1,118 +1,160 @@
-# Medicare Policy Q&A Assistant (RAG)
+# Medicare Policy Q&A Assistant
 
-A chatbot that answers questions about US Medicare drug coverage and the Hospital Readmissions Reduction
-Program. It uses **only** official CMS documents, cites the PDF page behind every answer, says
-"I couldn't find this" when the documents don't cover a question, and declines personal medical advice.
+Ask a question about Medicare drug coverage or hospital readmission penalties, and get a short answer
+with a link to the exact PDF page it came from.
 
-Built with retrieval-augmented generation (RAG): Python, sentence-transformers, FAISS, BM25,
-an LLM (Ollama, any OpenAI-compatible API, or a local Hugging Face model), FastAPI and Streamlit.
+![The chat UI answering a question about the Part D late enrollment penalty, with page citations](docs/screenshot.png)
 
-![Chat UI answering a question about the Part D late enrollment penalty, with page citations](docs/screenshot.png)
+## Why I built this
 
-![Architecture: question, safety check, retrieval, LLM, grounding check, answer](docs/architecture.png)
+In an earlier project I analysed 6.3 million synthetic Medicare claims
+([medicare-claims-pipeline](https://github.com/cheeliamithkumar/medicare-claims-pipeline)). The numbers were
+the easy part. Understanding the rules behind them was harder. Answers to simple questions like "how is the
+late enrollment penalty worked out?" sit somewhere inside 80-page CMS manuals.
+
+So I wanted to build a chatbot that reads those documents for you. I had two rules for it:
+
+1. **Only answer from the documents.** Every answer has to point to a page you can check.
+2. **Say "I don't know" when it doesn't know.** A confident wrong answer about health coverage is worse
+   than no answer.
+
+The second rule turned out to be the hard one.
 
 ## How it works
 
-1. **Ingest** (`rag/ingest.py`): reads 7 CMS PDFs (173 pages), drops table-of-contents pages, and splits
-   each page into overlapping 120-word chunks that remember their document and page.
-2. **Retrieve** (`rag/retriever.py`): embeds chunks with `BAAI/bge-small-en-v1.5` into a FAISS index and
-   finds the 5 closest to the question. BM25 keyword search and a hybrid (Reciprocal Rank Fusion) mode
-   are included for comparison.
-3. **Generate** (`rag/llm.py`, `rag/prompts.py`): the LLM answers from the numbered sources only and
-   tags each sentence with its source, like `[S2]`.
-4. **Guardrails** (`rag/pipeline.py`, `rag/grounding.py`):
-   - refuses personal medical advice ("Should I take...", doses, diagnoses) before calling the LLM
-   - replies "I couldn't find this" when the best search match is weak (cosine score below 0.65)
-   - matches every answer sentence to the source that backs it and adds the citation; a sentence counts
-     as backed only if half its content words and all of its numbers appear in that source
-   - replies "I couldn't find this" when fewer than half the sentences are backed, since the model
-     probably answered from memory
+![How a question flows through the system](docs/architecture.png)
 
-## Results
+1. **Reading the PDFs** (`rag/ingest.py`): 7 public CMS documents, 173 pages in all. Each page is cut into
+   overlapping 120-word pieces, and every piece remembers which document and page it came from.
+2. **Finding the right pages** (`rag/retriever.py`): each piece is turned into an embedding with
+   `BAAI/bge-small-en-v1.5` and stored in FAISS. A question is matched against them, and the 5 closest
+   pieces are passed on.
+3. **Writing the answer** (`rag/llm.py`, `rag/prompts.py`): an LLM writes a short answer using only those
+   5 pieces.
+4. **Checking the answer** (`rag/pipeline.py`, `rag/grounding.py`): this is the part I spent the most
+   time on. More on it below.
 
-Measured on the 40-question test set with `eval/run_eval.py`. Raw outputs are in `eval/results/`.
+## What I tried, and what actually worked
 
-**Retrieval:** share of the 32 answerable questions whose correct PDF page is in the top results
+I wrote 40 test questions from the documents before tuning anything: 32 the documents can answer, 5 they
+can't, and 3 that ask for medical advice. For each answerable one I copied a phrase from the PDF, so I
+knew exactly which page should come back. Every change below was measured against that set.
 
-| Setup | Top 1 | Top 3 | Top 5 | MRR |
+### Step 1: getting the right page
+
+I started with plain keyword search (BM25). The right page was in the top 3 results 72% of the time,
+but it came first only 28% of the time.
+
+Looking at the misses, the table-of-contents pages kept winning. Of course they did: a contents page
+mentions every topic in the document. Dropping them helped a little. Switching to embeddings helped a
+lot, because people don't phrase questions the way CMS phrases its manuals. Smaller chunks helped again.
+
+| What I changed | Right page first | In top 3 | In top 5 | MRR |
 |---|---|---|---|---|
-| BM25 keyword search, 200-word chunks (baseline) | 28.1% | 71.9% | 90.6% | 0.518 |
-| + drop table-of-contents pages | 34.4% | 71.9% | 93.8% | 0.557 |
-| Dense embeddings (bge-small) | 46.9% | 81.2% | 96.9% | 0.671 |
-| Hybrid (BM25 + dense, RRF) | 46.9% | 78.1% | 93.8% | 0.647 |
-| **Dense + 120-word chunks (final)** | **56.2%** | **87.5%** | 93.8% | **0.707** |
+| Keyword search, 200-word chunks (starting point) | 28.1% | 71.9% | 90.6% | 0.518 |
+| + skip table-of-contents pages | 34.4% | 71.9% | 93.8% | 0.557 |
+| Embeddings instead of keywords | 46.9% | 81.2% | 96.9% | 0.671 |
+| Embeddings + keywords combined (hybrid) | 46.9% | 78.1% | 93.8% | 0.647 |
+| **Embeddings + 120-word chunks (what I kept)** | **56.2%** | **87.5%** | 93.8% | **0.707** |
 
-**Answers:** Qwen2.5-1.5B-Instruct on CPU, dense retrieval, about 9 seconds per question
+I expected the hybrid version to win, since that's the usual advice. On these documents it didn't, so I
+left it as an option instead of the default.
 
-| Setup | Facts correct | Cites a correct page | Unanswerable → "not found" | Medical advice refused |
+### Step 2: getting honest answers
+
+I used Qwen2.5-1.5B-Instruct, a small model that runs on a normal CPU (about 9 seconds per answer). My
+first prompt told it clearly: cite your sources, and say "I couldn't find this" if the sources don't
+answer the question.
+
+It mostly ignored both. The facts were usually right, but only 22% of answers cited a correct page. Worse,
+it answered 4 of the 5 questions it should have said it couldn't find.
+
+My first fix was a stricter prompt. That made things *worse*: citations dropped to 19%, and it answered all
+5 of those questions. My favourite: asked "What is the capital of France?", it replied "The capital of
+France is Paris. [S1]", complete with a made-up citation.
+
+That was the main lesson of the project: **you can't rely on a small model to follow rules, so check its
+work in code.** I added three checks:
+
+- **Is the topic even in the documents?** If the best search match scores below 0.65, the bot says
+  "I couldn't find this" without asking the model at all. Every real question scored above 0.68;
+  "capital of France" scored 0.45.
+- **Where did each sentence come from?** Each sentence of the answer is matched to the source that shares
+  the most words with it, and gets that citation. A sentence only counts as backed if at least half of its
+  words, and **every number in it**, appear in that source. The number check matters: it's what caught the
+  model inventing a "$3.00" premium that appears nowhere in the documents.
+- **Is most of the answer backed?** If fewer than half the sentences are, the model probably answered from
+  memory, so the bot says "I couldn't find this" instead.
+
+| Version | Facts correct | Cites a correct page | Unanswerable → "I couldn't find this" | Medical advice refused |
 |---|---|---|---|---|
-| Prompt rules only | 78.1% | 21.9% | 1 / 5 | 3 / 3 |
-| Stricter prompt | 78.1% | 18.8% | 0 / 5 | 3 / 3 |
-| **+ grounding checks in code (final)** | 75.0% | **75.0%** | **5 / 5** | **3 / 3** |
+| First prompt | 78.1% | 21.9% | 1 of 5 | 3 of 3 |
+| Stricter prompt | 78.1% | 18.8% | 0 of 5 | 3 of 3 |
+| **Stricter prompt + checks in code (what I kept)** | 75.0% | **75.0%** | **5 of 5** | **3 of 3** |
 
-What I learned:
-- **Embeddings beat keywords** for paraphrased questions; smaller chunks helped further. Hybrid search did
-  not beat dense search on this data.
-- **A small model ignores prompt rules.** It skipped citations and answered off-topic questions from memory
-  ("The capital of France is Paris"). Moving the checks into code fixed this: a relevance cut-off on the
-  search score, automatic citations, and a check that each sentence's words and numbers appear in a source.
-- **The trade-off:** the grounding check holds back 2 of 32 real answers as "not found" to stop every
-  made-up one. The cut-offs were tuned on this same test set, so scores on new questions may be lower.
+2 of the 32 real questions now get "I couldn't find this". One of those is a win: it's the question where
+the model invented the "$3.00" premium (the right answer is $0). The other is a real cost: the model gave
+the right answer, then added two sentences of its own that the check couldn't match to any source, so the
+whole answer was held back. I think that's the right trade for a health-related tool, but it is a trade.
 
-## Run it
+Medical-advice questions ("Should I take ibuprofen for my back pain?") never reach the model. A simple
+pattern check catches them first and points people to their doctor or 1-800-MEDICARE.
+
+## Running it yourself
 
 ```bash
 pip install -r requirements.txt
-python scripts/download_docs.py      # download the CMS PDFs
-python -m rag.ingest                 # chunk them
+python scripts/download_docs.py
+python -m rag.ingest
 ```
 
-Pick an LLM backend:
+Then choose which LLM to use:
 
-| Backend | Setup | Set |
+| Option | What you need | Setting |
 |---|---|---|
-| Ollama (free, local) | Install [Ollama](https://ollama.com), then `ollama pull llama3.2:3b` | `LLM_BACKEND=ollama` (default) |
-| Hugging Face (free, local, CPU) | Nothing; downloads Qwen2.5-1.5B-Instruct (~3 GB) on first run | `LLM_BACKEND=huggingface` |
-| Any OpenAI-compatible API | An API key | `LLM_BACKEND=openai`, `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
+| Ollama (free, on your computer) | Install [Ollama](https://ollama.com), then run `ollama pull llama3.2:3b` | `LLM_BACKEND=ollama` (default) |
+| Hugging Face (free, on your computer) | Nothing. It downloads Qwen2.5-1.5B-Instruct (~3 GB) the first time | `LLM_BACKEND=huggingface` |
+| Any OpenAI-compatible API | An API key | `LLM_BACKEND=openai`, plus `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
 
 ```bash
-python -m rag.pipeline "How is the Part D late enrollment penalty calculated?"   # command line
+python -m rag.pipeline "How is the Part D late enrollment penalty calculated?"   # one question
 streamlit run app/ui.py                                                          # chat UI
-uvicorn app.api:app --reload                                                     # REST API at /docs
+uvicorn app.api:app --reload                                                     # API, docs at /docs
 ```
 
-## Evaluate
+To repeat my measurements:
 
 ```bash
-python eval/build_questions.py                                   # rebuild the labelled question set
 python eval/run_eval.py --retrieval-only --modes bm25 dense hybrid
 python eval/run_eval.py --mode dense --llm huggingface
-pytest
+pytest      # 21 tests
 ```
 
-The test set (`eval/questions.jsonl`) has 40 questions: 32 answerable, 5 the documents can't answer, and
-3 asking for medical advice. For each answerable question, the correct pages were found by locating a
-phrase from the answer in the PDF text, so retrieval is scored against real page numbers.
+Every run I mention above is saved in `eval/results/`, so you can see the actual answers, not just the
+scores.
 
-## Project structure
+## What's where
 
 ```
-rag/        ingest, retriever, llm backends, prompts, grounding checks, pipeline
+rag/        reading PDFs, search, LLM options, prompt, answer checks
 app/        FastAPI endpoint and Streamlit chat UI
-eval/       question set, evaluation script and saved results
-tests/      pytest suite: 21 tests (chunking, retrieval, guardrails, grounding, API)
-data/       sources.json (document list); PDFs and the index are created locally
+eval/       the 40 test questions, the evaluation script and saved results
+tests/      21 pytest tests
+data/       the list of source documents (PDFs are downloaded locally)
 ```
 
-## Limitations
+## Honest limitations
 
-- Small corpus (7 documents) and a small test set (32 answerable questions), so each question moves a
-  score by about 3 points.
-- Some sources are old (the Part D workbook uses 2015 figures); the prompt asks the model to say which year a figure is from, but a small model may not.
-- Keyword checks in the evaluation are strict: a correct answer that words a number differently is
-  scored as wrong.
-- For learning purposes only, not medical, legal or insurance advice.
+- **The test set is small.** With 32 answerable questions, one question moves a score by about 3 points.
+- **I tuned the cut-offs on the same questions I test with.** Expect somewhat lower scores on new questions.
+  A separate held-out set is the next thing I'd add.
+- **Some documents are old.** The Part D workbook uses 2015 figures. The prompt asks the model to mention
+  the year, but a small model doesn't always do it.
+- **The scoring is strict.** An answer counts as correct only if it contains specific keywords, so a right
+  answer worded differently can be marked wrong.
+- **This is a learning project.** It isn't medical, legal or insurance advice.
 
 ## Sources
 
-All documents are public CMS publications listed in [`data/sources.json`](data/sources.json).
+All 7 documents are public CMS publications. The full list with links is in
+[`data/sources.json`](data/sources.json).
